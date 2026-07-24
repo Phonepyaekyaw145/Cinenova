@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0e1a;
+  --bg-elevated: #141834;
+  --bg-card: #171c3a;
+  --marquee-gold: #e8b85c;
+  --velvet: #b3475a;
+  --text: #f3efe6;
+  --text-muted: #9ca0b8;
+  --border: #262b4a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-card: var(--bg-card);
+  --color-marquee-gold: var(--marquee-gold);
+  --color-velvet: var(--velvet);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --font-display: var(--font-marquee);
+  --font-sans: var(--font-body);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), sans-serif;
+}
+
+/* Marquee-bulb section heading: a row of small gold dots standing in for
+   chasing marquee lights, instead of a generic numbered eyebrow. */
+.marquee-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.marquee-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--marquee-gold);
+  box-shadow:
+    12px 0 0 0 color-mix(in srgb, var(--marquee-gold) 70%, transparent),
+    24px 0 0 0 color-mix(in srgb, var(--marquee-gold) 40%, transparent);
+  margin-right: 18px;
+}
+
+/* Ticket-stub card: a perforated tear line between the poster and the
+   info strip, like a torn cinema ticket. */
+.ticket-tear {
+  position: relative;
+  border-top: 2px dashed color-mix(in srgb, var(--border) 80%, var(--marquee-gold) 20%);
+}
+
+.ticket-tear::before,
+.ticket-tear::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--bg);
+}
+
+.ticket-tear::before {
+  left: -8px;
+}
+
+.ticket-tear::after {
+  right: -8px;
+}
